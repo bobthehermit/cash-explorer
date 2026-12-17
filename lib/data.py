@@ -47,7 +47,8 @@ PLACEHOLDER_RE = re.compile(r"^(PASTE|TODO|<)", re.I)
 # Only the columns each view actually uses. None = every column.
 COLS = {
     "cash_lines": ["EntityKey", "entity_name", "entity_folder", "FiscalYearKey",
-                   "PeriodOrder", "fund_code", "line_no", "amount", "source_file"],
+                   "PeriodOrder", "fund_code", "line_no", "amount", "source_file",
+                   "period_month"],
     "cash_bank": ["EntityKey", "FiscalYearKey", "PeriodOrder", "account_name",
                   "bank", "statement_balance", "net_outstanding_items",
                   "adjusted_bank_balance", "adjustment_desc", "adjustment_amount"],
