@@ -223,10 +223,9 @@ def render(ctx):
         byf.index = byf.index.astype(int).astype(str)
         left, right = st.columns([3, 2])
         with left:
-            # With horizontal=True Streamlit keeps x_label on the category
-            # (fund) axis, so the labels read "backwards" here on purpose.
             st.bar_chart(byf["Entities"], horizontal=True, height=max(220, 26 * len(byf)),
-                         x_label="Fund", y_label="Entities reporting", color="#245d62")
+                         color="#245d62")
+            st.caption("Entities reporting a non-zero amount, by fund.")
         with right:
             st.dataframe(byf.reset_index().rename(columns={"fund_code": "Fund"}),
                          hide_index=True, width="stretch",
