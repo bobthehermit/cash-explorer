@@ -1,24 +1,28 @@
 """Portfolio -- statewide view for the sidebar's fiscal year and quarter.
 
-Two tabs:
+Three tabs:
   Ending cash   statewide totals and trend, entities ranked by ending cash
   By line       who is (and isn't) reporting any one cash report line;
                 lives in views/by_line.py
+  Cash report   the form itself, Lines 1-12 x 35 funds, statewide or one LEA;
+                lives in views/cash_report.py
 """
 
 import streamlit as st
 
 from lib.style import money, metrics, fy_label
-from views import by_line
+from views import by_line, cash_report
 
 
 def render(ctx):
     st.header(f"Statewide cash position · {fy_label(ctx.fy)} Q{ctx.q}")
-    tab_cash, tab_line = st.tabs(["Ending cash", "By line"])
+    tab_cash, tab_line, tab_form = st.tabs(["Ending cash", "By line", "Cash report"])
     with tab_cash:
         _ending_cash(ctx)
     with tab_line:
         by_line.render(ctx)
+    with tab_form:
+        cash_report.render(ctx)
 
 
 def _ending_cash(ctx):
